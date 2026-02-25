@@ -1,0 +1,79 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+<style>
+.job-container {
+    width: 80%;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+}
+
+.job-card {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.job-card h3 {
+    margin-bottom: 10px;
+}
+
+.job-card p {
+    margin: 5px 0;
+}
+
+.job-actions a {
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.edit-btn {
+    background: green;
+    color: white;
+}
+
+.delete-btn {
+    background: red;
+    color: white;
+}
+</style>
+
+<div class="job-container">
+
+    <h2>Apply List</h2>
+
+
+    {% for i in data %}
+        <div class="job-card">
+            <h3>{{ i.title }}</h3>
+            
+            <p><strong>title:</strong> {{ i.job.title }}</p>
+            <p><strong>apply_by:</strong> {{ i.apply_by }}</p>
+            <p><strong>Salary:</strong> ${{ i.job.salary }}</p>
+            <p><strong>applied_at:</strong> {{ i.applied_at }}</p>
+            <p><strong>status:</strong> {{ i.status }}</p>
+            <p><strong>Deadline:</strong> {{ i.job.deadline }}</p>
+            
+
+            <div class="job-actions">
+                     {% if i.job.posted_by.user == request.user %}
+                <a href="{% url 'status' i.id %}" class="edit-btn">Status</a>
+                {% endif %}
+
+                {% if i.apply_by.user == request.user %}
+                    <a href="{% url 'editjob' i.id %}" class="edit-btn">Edit</a>
+                    <a href="{% url 'deletejob' i.id %}" class="delete-btn">Delete</a>
+                </div>
+            {% endif %}
+        </div>
+
+    {% empty %}
+        <p>No jobs available.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock body %}

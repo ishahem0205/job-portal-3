@@ -1,0 +1,102 @@
+{% extends "master/base.html" %}
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stylish Form</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.form-container{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#111827,#2563eb);
+    font-family:Arial, sans-serif;
+}
+
+.form-box{
+    background:white;
+    padding:40px;
+    width:380px;
+    border-radius:12px;
+    box-shadow:0px 10px 25px rgba(0,0,0,0.25);
+}
+
+.form-box h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:14px;
+}
+
+.form-box input:focus,
+.form-box select:focus,
+.form-box textarea:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+.submit-btn{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#1e40af;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <div class="form-box">
+
+        <h2>{{title}} {% if data %}
+            {{data.title}}
+            {% endif %} </h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{form_data.as_p}}
+        
+            <button type="submit" class="submit-btn">Submit</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+{% endblock body %}

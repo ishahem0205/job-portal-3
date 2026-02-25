@@ -1,0 +1,81 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+<style>
+.job-container {
+    width: 80%;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+}
+
+.job-card {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.job-card h3 {
+    margin-bottom: 10px;
+}
+
+.job-card p {
+    margin: 5px 0;
+}
+
+.job-actions a {
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.edit-btn {
+    background: green;
+    color: white;
+}
+
+.delete-btn {
+    background: red;
+    color: white;
+}
+</style>
+
+<div class="job-container">
+
+    <h2>Job List</h2>
+
+    {% if user.user_types == "Employer" %}
+        <p><a href="{% url 'addjob' %}">+ Post a Job</a></p>
+    {% endif %}
+
+    {% for i in data %}
+        <div class="job-card">
+            <h3>{{ i.title }}</h3>
+            
+            <p><strong>Company:</strong> {{ i.posted_by }}</p>
+            <p><strong>Category:</strong> {{ i.category }}</p>
+            <p><strong>Openings:</strong> {{ i.no_openings }}</p>
+            <p><strong>Salary:</strong> ${{ i.salary }}</p>
+            <p><strong>Location:</strong> {{ i.address }}</p>
+            <p><strong>Deadline:</strong> {{ i.deadline }}</p>
+            <p><strong>Description:</strong> {{ i.description }}</p>
+
+            <div class="job-actions">
+                {% if user.user_types == "Seeker" %}
+                <a href="{% url 'addapply' i.id %}" class="edit-btn">Apply</a>
+                {% endif %}
+                {% if i.posted_by.user == request.user %}
+                    <a href="{% url 'applicantPage' i.id %}" class="edit-btn">Applicant List</a>
+                    <a href="{% url 'editjob' i.id %}" class="edit-btn">Edit</a>
+                    <a href="{% url 'deletejob' i.id %}" class="delete-btn">Delete</a>
+                </div>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No jobs available.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock body %}

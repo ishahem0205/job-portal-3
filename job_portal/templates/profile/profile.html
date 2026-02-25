@@ -1,0 +1,154 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile Page</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.profile-container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#111827,#2563eb);
+    font-family:Arial, sans-serif;
+}
+
+.profile-card{
+    background:white;
+    width:420px;
+    padding:35px;
+    border-radius:14px;
+    box-shadow:0px 12px 30px rgba(0,0,0,0.25);
+    text-align:center;
+}
+
+.profile-image{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+    border:4px solid #2563eb;
+}
+
+.profile-name{
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.profile-role{
+    color:#555;
+    margin-bottom:20px;
+}
+
+.info-box{
+    text-align:left;
+    margin-bottom:12px;
+}
+
+.info-label{
+    font-weight:bold;
+    color:#111827;
+}
+
+.info-value{
+    color:#444;
+    margin-top:3px;
+}
+
+.profile-actions{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.profile-btn{
+    padding:10px 16px;
+    border:none;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.edit-btn{
+    background:#10b981;
+}
+
+.logout-btn{
+    background:#ef4444;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+        {% if data.image %}
+
+        <img src="{{data.image.url}}" class="profile-image">
+            {% endif %}
+        <div class="profile-name">{{user.full_name}}</div>
+        <div class="profile-role">{{user.user_types}}</div>
+        <div class="info-value">{{user.email}}</div>
+
+ {% if user.user_types == "Seeker" %}
+        <div class="info-box">
+            <div class="info-label">{{data.address}}</div>
+        </div>
+
+        <div class="info-box">
+            <div class="info-label">Phone</div>
+            <div class="info-value">{{data.phone}}</div>
+        </div>
+
+        <div class="info-box">
+            <div class="info-label">Skills</div>
+            <div class="info-value">{{data.bio}}</div>
+        </div>
+
+        <div class="profile-actions">
+            <button class="profile-btn edit-btn"><a href="{% url 'update_profile' %}">Update</a></button>
+            
+        {% else %}
+       <div class="info-box">
+            <div class="info-label">{{data.company_name}}</div>
+        </div>
+
+        <div class="info-box">
+            <div class="info-label">Phone</div>
+            <div class="info-value">{{data.phone}}</div>
+        </div>
+
+        <div class="profile-actions">
+            <button class="profile-btn edit-btn"><a href="{% url 'update_profile' %}">Update</a></button>
+           
+        </div>
+
+
+{% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
+
+{% endblock body %}

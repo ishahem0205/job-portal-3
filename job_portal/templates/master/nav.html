@@ -1,0 +1,30 @@
+    <!-- Navbar -->
+    <nav class="app-navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#">ServiceHub</a>
+            </div>
+
+
+            <form action="{% url 'job' %}" method="GET">
+  <label for="fname">Search</label>
+  <input type="search" id="fname" name="search" value="{{request.GET.search}}" placeholder="Search Your job..">
+  
+  <input type="submit" value="Submit">
+  <a href="{% url 'job' %}">Refresh</a>
+</form>
+
+            <ul class="nav-menu">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'profile' %}">Profile</a></li>
+                <li><a href="{% url 'job' %}">Job List</a></li>
+                <li><a href="{% url 'apply' %}">apply List</a></li>
+
+
+                
+                <li><a href="{% url 'changepass' %}">Update Password</a></li>
+                <li><a href="{% url 'logout' %}">Logout</a></li>
+               
+            </ul>
+        </div>
+    </nav>

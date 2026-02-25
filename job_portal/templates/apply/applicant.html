@@ -1,0 +1,122 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    th {
+        background-color: #2563eb;
+        color: #fff;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 20px;
+        color: #777;
+    }
+
+    .view-btn {
+        padding: 6px 12px;
+        background-color: #10b981;
+        color: #fff;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .view-btn:hover {
+        background-color: #059669;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 6px 12px;
+        background-color: #2563eb;
+        color: #fff;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+    .back-btn:hover {
+        background-color: #1e40af;
+    }
+</style>
+
+<div class="container">
+    <a href="{% url 'job' %}" class="back-btn">← Back to Jobs</a>
+    {% if application_recive %}
+        <h2>Applications for: {{ application_recive.0.job.title }}</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Applicant Name</th>
+                    <th>Email</th>
+                    <th>Resume</th>
+                    <th>Applied On</th>
+                    {% comment %} <th>Action</th> {% endcomment %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in application_recive %}
+                <tr>
+                    <td>{{ app.apply_by.user.full_name }}</td>
+                    <td>{{ app.apply_by.user.email }}</td>
+                    <td>
+                        {% if app.resume %}
+                            <a href="{{ app.resume.url }}" target="_blank">View</a>
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td>{{ app.applied_at|date:"M d, Y" }}</td>
+                    <td>
+                        {% comment %} <a href="{% url 'view_application' app.id %}" class="view-btn">View</a> {% endcomment %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="no-data">No applications received for this job yet.</div>
+    {% endif %}
+</div>
+
+
+
+{% endblock body %}
